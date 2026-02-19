@@ -1,0 +1,343 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ONE Somos Uno - Premium Holistic Design System */
+
+@layer base {
+  :root {
+    /* Core Brand Colors - HSL format */
+    --background: 40 33% 97%;
+    --foreground: 0 0% 29%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 29%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 29%;
+    
+    /* Primary - Spiritual Purple #8D288E */
+    --primary: 299 56% 36%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary - Soft Beige */
+    --secondary: 40 33% 94%;
+    --secondary-foreground: 0 0% 29%;
+    
+    /* Muted */
+    --muted: 40 20% 92%;
+    --muted-foreground: 0 0% 45%;
+    
+    /* Accent - Gold */
+    --accent: 43 65% 52%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* UI Elements */
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 299 56% 36%;
+    
+    --radius: 0.5rem;
+    
+    /* Extended Palette */
+    --purple-dark: 299 56% 25%;
+    --purple-light: 299 45% 55%;
+    --beige: 40 33% 94%;
+    --beige-dark: 35 25% 85%;
+    --gold: 43 65% 52%;
+    --gold-light: 43 70% 70%;
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 299 56% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 33% 94%;
+    --sidebar-accent-foreground: 0 0% 29%;
+    --sidebar-border: 40 20% 88%;
+    --sidebar-ring: 299 56% 36%;
+  }
+
+  .dark {
+    --background: 280 35% 8%;
+    --foreground: 40 33% 94%;
+    
+    --card: 280 30% 12%;
+    --card-foreground: 40 33% 94%;
+    
+    --popover: 280 30% 12%;
+    --popover-foreground: 40 33% 94%;
+    
+    --primary: 300 50% 60%;
+    --primary-foreground: 300 55% 10%;
+    
+    --secondary: 280 25% 18%;
+    --secondary-foreground: 40 33% 94%;
+    
+    --muted: 280 20% 20%;
+    --muted-foreground: 40 20% 70%;
+    
+    --accent: 43 65% 52%;
+    --accent-foreground: 280 35% 8%;
+    
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 280 20% 20%;
+    --input: 280 20% 20%;
+    --ring: 300 50% 60%;
+    
+    --sidebar-background: 280 35% 10%;
+    --sidebar-foreground: 40 33% 94%;
+    --sidebar-primary: 300 50% 60%;
+    --sidebar-primary-foreground: 280 35% 8%;
+    --sidebar-accent: 280 25% 18%;
+    --sidebar-accent-foreground: 40 33% 94%;
+    --sidebar-border: 280 20% 20%;
+    --sidebar-ring: 300 50% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Smooth scroll offset for sticky header */
+  [id] {
+    scroll-margin-top: 80px;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  /* Hero Button Variants */
+  .btn-hero-primary {
+    @apply bg-primary text-primary-foreground px-8 py-4 rounded-full font-medium 
+           transition-all duration-300 ease-out hover:bg-purple-dark hover:shadow-xl
+           hover:shadow-primary/20 hover:-translate-y-0.5;
+  }
+  
+  .btn-hero-outline {
+    @apply border-2 border-white text-white px-8 py-4 rounded-full font-medium
+           transition-all duration-300 ease-out hover:bg-white hover:text-primary
+           backdrop-blur-sm;
+  }
+  
+  /* Section Styles */
+  .section-padding {
+    @apply py-20 lg:py-32 px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section-beige {
+    @apply bg-secondary;
+  }
+  
+  .section-purple-dark {
+    @apply bg-purple-dark text-white;
+  }
+  
+  /* Card Styles */
+  .card-hover {
+    @apply transition-all duration-500 ease-out hover:shadow-2xl hover:shadow-primary/10
+           hover:-translate-y-2;
+  }
+  
+  /* Text Styles */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+  
+  .eyebrow {
+    @apply uppercase tracking-[0.2em] text-xs font-medium text-accent;
+  }
+  
+  /* Parallax Hero */
+  .hero-parallax {
+    @apply relative min-h-screen flex items-center justify-center overflow-hidden;
+  }
+  
+  .hero-overlay {
+    @apply absolute inset-0 bg-black/15;
+  }
+  
+  /* Sacred geometry icon style */
+  .sacred-icon {
+    @apply w-20 h-20 text-primary opacity-80;
+  }
+  
+  /* Link hover animation */
+  .link-underline {
+    @apply relative inline-block after:content-[''] after:absolute after:w-full 
+           after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary 
+           after:origin-bottom-right after:transition-transform after:duration-300 
+           hover:after:scale-x-100 hover:after:origin-bottom-left;
+  }
+  
+  /* Editorial Product Card System 2025 */
+  .product-card-editorial {
+    @apply relative bg-card rounded-3xl overflow-hidden;
+    box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.06);
+    transition: all 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  
+  .product-card-editorial:hover {
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.12);
+    transform: translateY(-8px);
+  }
+  
+  .product-badge-minimal {
+    @apply px-3 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase
+           border backdrop-blur-sm;
+  }
+  
+  .product-cta-float {
+    @apply w-full py-3.5 px-6 rounded-2xl bg-card/95 backdrop-blur-md 
+           text-foreground font-medium text-sm tracking-wide
+           flex items-center justify-center gap-2
+           shadow-lg border border-border/50
+           hover:bg-primary hover:text-primary-foreground
+           transition-all duration-300;
+  }
+  
+  /* Testimonial card */
+  .testimonial-card {
+    @apply bg-white/5 backdrop-blur-sm rounded-2xl p-8 lg:p-10;
+  }
+  
+  /* Banner section */
+  .banner-section {
+    @apply relative h-[60vh] min-h-[500px] flex items-center overflow-hidden;
+  }
+  
+  .banner-overlay-left {
+    @apply absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent;
+  }
+  
+  .banner-overlay-right {
+    @apply absolute inset-0 bg-gradient-to-l from-black/60 via-black/30 to-transparent;
+  }
+  
+  .banner-overlay-center {
+    @apply absolute inset-0 bg-black/40;
+  }
+}
+
+@layer utilities {
+  /* Animations */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+  
+  .animate-slide-in-left {
+    animation: slideInLeft 0.8s ease-out forwards;
+  }
+  
+  .animate-slide-in-right {
+    animation: slideInRight 0.8s ease-out forwards;
+  }
+  
+  /* Stagger delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+  
+  /* Backdrop blur */
+  .backdrop-blur-xs {
+    backdrop-filter: blur(2px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--secondary));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
